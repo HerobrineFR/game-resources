@@ -4,6 +4,8 @@ items:
     data:
       item_name: <!i><#38b3ff><lang:item.renaissance_azuree.lunar_greatsword>
       unbreakable: true
+    client_bound_data:
+      tooltip_style: renaissance_azuree:tooltip
     model:
       path: renaissance_azuree:item/lunar_greatsword
       generation:
