@@ -1,0 +1,252 @@
+config_factory#bone_blocks:
+  blueprint:
+    recipes:
+      renaissance_azuree:bone_meal_from_${name}:
+        type: shapeless
+        group: bonemeal
+        ingredients:
+          A: renaissance_azuree:${name}
+        result:
+          id: minecraft:bone_meal
+          count: 9
+    items:
+      renaissance_azuree:${name}:
+        data:
+          item_name: <!i><lang:block.renaissance_azuree.${name}>
+        model: renaissance_azuree:block/${name}
+        behavior:
+          type: block_item
+          block:
+            loot:
+              template: default:loot_table/self
+            settings:
+              hardness: 3
+              tags:
+                - renaissance_azuree:bone_blocks
+                - minecraft:mineable/pickaxe
+              template:
+                - default:sound/bone
+            state:
+              auto_state: solid
+              texture: renaissance_azuree:block/${name}
+  instances:
+    - {name: chiseled_bone_bricks}
+    - {name: bone_bricks}
+
+items:
+  renaissance_azuree:bone_brick_stairs:
+    data:
+      item_name: <!i><lang:block.renaissance_azuree.bone_brick_stairs>
+    model: renaissance_azuree:block/bone_brick_stairs
+    behavior:
+        type: block_item
+        block:
+          loot::template: default:loot_table/self
+          settings:
+            template:
+              - default:sound/bone
+              - default:hardness/stone
+            overrides:
+              tags:
+                - minecraft:mineable/axe
+                - minecraft:stairs
+          behavior:
+            type: stairs_block
+          states:
+            template: default:block_state/stairs
+            arguments:
+              stairs_base_block: waxed_oxidized_cut_copper_stairs
+              stairs_model: renaissance_azuree:block/bone_brick_stairs
+              stairs_texture: renaissance_azuree:block/bone_bricks
+  renaissance_azuree:bone_brick_slab:
+    data:
+      item_name: <!i><lang:block.renaissance_azuree.bone_brick_slab>
+    model: renaissance_azuree:block/bone_brick_slab
+    behavior:
+        type: block_item
+        block:
+          loot::template: default:loot_table/self
+          settings:
+            template:
+              - default:sound/bone
+              - default:hardness/stone
+            overrides:
+              tags:
+                - minecraft:mineable/axe
+                - minecraft:slabs
+          behavior:
+            type: slab_block
+          states:
+            template: default:block_state/slab
+            arguments:
+              slab_base_block: minecraft:petrified_oak_slab
+              slab_texture: renaissance_azuree:block/bone_bricks
+              slab_model: renaissance_azuree:block/bone_brick_slab
+              planks_model: renaissance_azuree:block/bone_bricks
+
+  renaissance_azuree:bone_pillar:
+    data:
+      item_name: <!i><lang:block.renaissance_azuree.bone_pillar>
+    model: renaissance_azuree:block/bone_pillar
+    behavior:
+      type: block_item
+      block:
+        loot:
+          template: default:loot_table/self
+        settings:
+          hardness: 3
+          tags:
+            - minecraft:mineable/pickaxe
+          template:
+            - default:sound/bone
+        states:
+          properties:
+            axis:
+              type: axis
+          variants:
+            axis=x:
+              appearances: axisX
+            axis=z:
+              appearances: axisZ
+          appearances:
+            default:
+              auto_state: solid
+              model:
+                path: renaissance_azuree:block/bone_pillar
+                generation:
+                  parent: minecraft:block/cube_column
+                  textures:
+                    end: renaissance_azuree:block/bone_pillar_top
+                    side: renaissance_azuree:block/bone_pillar_side
+            axisX:
+              auto_state: solid
+              model:
+                x: 90
+                y: 90
+                path: renaissance_azuree:block/bone_pillar
+                generation:
+                  parent: minecraft:block/cube_column
+                  textures:
+                    end: renaissance_azuree:block/bone_pillar_top
+                    side: renaissance_azuree:block/bone_pillar_side
+            axisZ:
+              auto_state: solid
+              model:
+                x: 90
+                path: renaissance_azuree:block/bone_pillar
+                generation:
+                  parent: minecraft:block/cube_column
+                  textures:
+                    end: renaissance_azuree:block/bone_pillar_top
+                    side: renaissance_azuree:block/bone_pillar_side
+
+recipes:
+  renaissance_azuree:bone_bricks:
+    type: shaped
+    category: building
+    pattern:
+      - 'BB'
+      - 'BB'
+    ingredient:
+      B: minecraft:bone_block
+    result:
+      id: renaissance_azuree:bone_bricks
+      count: 4
+  renaissance_azuree:bone_brick_slab:
+    type: shaped
+    category: building
+    pattern:
+      - 'BBB'
+    ingredients:
+      B: renaissance_azuree:bone_bricks
+    result:
+      id: renaissance_azuree:chiseled_bone_brick_slab
+      count: 6
+  renaissance_azuree:chiseled_bone_bricks:
+    type: shaped
+    category: building
+    pattern:
+      - 'B'
+      - 'B'
+    ingredients:
+      B: renaissance_azuree:bone_brick_slab
+    result:
+      id: renaissance_azuree:chiseled_bone_bricks
+  renaissance_azuree:chiseled_bone_brick_stonecutter_bone:
+    type: stonecutting
+    ingredient: minecraft:bone_block
+    result:
+      id: renaissance_azuree:chiseled_bone_bricks
+  renaissance_azuree:chiseled_bone_brick_stonecutter:
+    type: stonecutting
+    ingredient: renaissance_azuree:bone_bricks
+    result:
+      id: renaissance_azuree:chiseled_bone_bricks
+  renaissance_azuree:bone_brick_slab_stonecutter_bone:
+    type: stonecutting
+    ingredient: minecraft:bone_block
+    result:
+      id: renaissance_azuree:bone_brick_slab
+      count: 2
+  renaissance_azuree:bone_brick_stairs_stonecutter_bone:
+    type: stonecutting
+    ingredient: minecraft:bone_block
+    result:
+      id: renaissance_azuree:bone_brick_stairs
+  renaissance_azuree:bone_pillar_stonecutter:
+    type: stonecutting
+    ingredient: minecraft:bone_block
+    result:
+      id: renaissance_azuree:bone_pillar
+  renaissance_azuree:bone_brick_stonecutter:
+    type: stonecutting
+    ingredient: minecraft:bone_block
+    result:
+      id: renaissance_azuree:bone_bricks
+  renaissance_azuree:bone_brick_stairs_stonecutter:
+    type: stonecutting
+    ingredient: "renaissance_azuree:bone_bricks"
+    result:
+      id: renaissance_azuree:bone_brick_stairs
+  renaissance_azuree:bone_brick_slabs_stonecutter:
+    type: stonecutting
+    ingredient: "renaissance_azuree:bone_bricks"
+    result:
+      id: renaissance_azuree:bone_brick_slab
+      count: 2
+  renaissance_azuree:bone_brick_stairs:
+    type: shaped
+    category: building
+    pattern:
+      - "A  "
+      - "AA "
+      - "AAA"
+    ingredients:
+      A: renaissance_azuree:bone_bricks
+    result:
+      id: renaissance_azuree:bone_brick_stairs
+      count: 4
+  renaissance_azuree:bone_brick_slab:
+    type: shaped
+    category: building
+    pattern:
+      - AAA
+    ingredients:
+      A: renaissance_azuree:bone_bricks
+    result:
+      id: renaissance_azuree:bone_brick_slab
+      count: 6
+
+lang:
+  en_us:
+    block.renaissance_azuree.bone_bricks: Bone Bricks
+    block.renaissance_azuree.chiseled_bone_bricks: Chiseled Bone Bricks
+    block.renaissance_azuree.bone_pillar: Bone Pillar
+    block.renaissance_azuree.bone_brick_stairs: Bone Brick Stairs
+    block.renaissance_azuree.bone_brick_slab: Bone Brick Slab
+  fr_fr:
+    block.renaissance_azuree.bone_bricks: Os taillés
+    block.renaissance_azuree.chiseled_bone_bricks: Os taillés sculptés
+    block.renaissance_azuree.bone_pillar: Pillier d'os taillé
+    block.renaissance_azuree.bone_brick_stairs: Escalier en os taillé
+    block.renaissance_azuree.bone_brick_slab: Dalle en os taillé
