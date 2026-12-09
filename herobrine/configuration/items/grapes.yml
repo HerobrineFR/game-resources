@@ -1,0 +1,22 @@
+items:
+  herobrine:grapes:
+    data:
+      item_name: <!i><lang:item.herobrine.grapes>
+      consumable:
+        consume_seconds: 1.6
+    texture: herobrine:item/grapes
+    settings:
+      food:
+        nutrition: 2
+        saturation: 3
+    behaviors:
+      - type: compostable_item
+        chance: 0.5
+      - type: block_item
+        block: herobrine:grape_vines
+
+lang:
+  en_us:
+    item.herobrine.grapes: Grapes
+  fr_fr:
+    item.herobrine.grapes: Raisins
