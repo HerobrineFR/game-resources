@@ -1,0 +1,13 @@
+items:
+  renaissance_azuree:thelema_hammer:
+    material: diamond_sword
+    data:
+      item_name: <!i><lang:item.renaissance_azuree.thelema_hammer>
+      unbreakable: true
+    model: renaissance_azuree:item/thelema_hammer
+
+lang:
+  en_us:
+    item.renaissance_azuree.thelema_hammer: Thelema Hammer
+  fr_fr:
+    item.renaissance_azuree.thelema_hammer: Marteau Thelema
