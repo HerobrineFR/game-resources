@@ -1,0 +1,42 @@
+items:
+  herobrine:wine_bottle:
+    data:
+      item_name: <!i><lang:item.herobrine.wine_bottle>
+      consumable:
+        consume_seconds: 1.6
+        sound: minecraft:entity.generic.drink
+        has_consume_particles: false
+        animation: drink
+      use_remainder:
+        id: minecraft:glass_bottle
+        count: 1
+      potion_contents:
+        custom_effects:
+          - id: minecraft:regeneration
+            duration: 160
+          - id: minecraft:slowness
+            duration: 140
+          - id: minecraft:nausea
+            duration: 80
+      max_stack_size: 16
+    texture: herobrine:item/wine_bottle
+
+recipes:
+  herobrine:wine_bottle:
+    type: shapeless
+    category: misc
+    unlock_on_join: true
+    ingredients:
+      - herobrine:grapes
+      - herobrine:grapes
+      - minecraft:glass_bottle
+      - minecraft:sugar
+    result:
+      id: herobrine:wine_bottle
+      count: 1
+
+lang:
+  en_us:
+    item.herobrine.wine_bottle: Wine Bottle
+  fr_fr:
+    item.herobrine.wine_bottle: Bouteille de vin

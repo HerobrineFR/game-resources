@@ -1,0 +1,102 @@
+blocks:
+  herobrine:grape_vines:
+    settings:
+      template:
+        - default:hardness/none
+      sounds:
+        break: minecraft:block.sweet_berry_bush.break
+        place: minecraft:block.sweet_berry_bush.place
+    states:
+      properties:
+        age:
+          type: int
+          range: 0~1
+      variants:
+        age=0:
+          appearance: default
+        age=1:
+          appearance: ripe
+      appearances:
+        default:
+          auto_state: sugar_cane
+          model:
+            path: herobrine:block/grape_vines_stage_0
+            generation:
+              parent: "minecraft:block/cross"
+              textures:
+                cross: "herobrine:block/grape_vines_stage_0"
+        ripe:
+          auto_state: sugar_cane
+          model:
+            path: herobrine:block/grape_vines_stage_1
+            generation:
+              parent: "minecraft:block/cross"
+              textures:
+                cross: "herobrine:block/grape_vines_stage_1"
+    behaviors:
+      - type: crop_block
+        grow_speed: 0.20
+        light_requirement: 0
+      - type: bush_block
+        max_height: 2
+        stackable: true
+        bottom_block_tags:
+          - minecraft:supports_vegetation
+
+    events:
+      - on: right_click
+        functions:
+          - type: update_block_property
+            properties:
+              age: 0
+          - type: play_sound
+            sound: minecraft:block.sweet_berry_bush.pick_berries
+            condition:
+              type: match_block_property
+              properties:
+                age: 1
+          - type: swing_hand
+            condition:
+                type: match_block_property
+                properties:
+                  age: 1
+          - type: drop_loot
+            loot:
+              type: 'minecraft:block'
+              y:  <arg:block.block_y> + 1
+              pools:
+                - rolls: 1
+                  entries:
+                    - type: item
+                      item: 'herobrine:grapes'
+                      condition:
+                        type: match_block_property
+                        properties:
+                          age: 1
+                      functions:
+                        - type: 'set_count'
+                          count:
+                            type: 'uniform'
+                            min: 1
+                            max: 3
+              random_sequence: 'minecraft:harvest/sweet_berry_bush'
+
+
+    loot:
+      type: 'minecraft:block'
+      pools:
+        - rolls: 1
+          entries:
+            - type: item
+              item: 'herobrine:grapes'
+              condition:
+                type: match_block_property
+                properties:
+                  age: 1
+              functions:
+                - type: 'set_count'
+                  count:
+                    type: 'uniform'
+                    min: 1
+                    max: 3
+      random_sequence: 'minecraft:harvest/sweet_berry_bush'
