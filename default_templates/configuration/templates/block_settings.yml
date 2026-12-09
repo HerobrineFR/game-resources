@@ -185,6 +185,9 @@ templates#sounds:
   default:sound/wood:
     template: default:sound/block_template
     arguments::block_type: wood
+  default:sound/bone:
+    template: default:sound/block_template
+    arguments::block_type: bone_block
   default:sound/stone:
     template: default:sound/block_template
     arguments::block_type: stone

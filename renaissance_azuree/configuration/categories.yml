@@ -1,0 +1,8 @@
+categories:
+  renaissance_azuree:items:
+    name: "<!i><aqua>Renaissance Azurée"
+    icon: renaissance_azuree:azure_flower
+    source:
+      type: regex
+      regex:
+        - "renaissance_azuree:.*"
