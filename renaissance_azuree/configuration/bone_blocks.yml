@@ -55,7 +55,7 @@ items:
           states:
             template: default:block_state/stairs
             arguments:
-              stairs_base_block: waxed_oxidized_cut_copper_stairs
+              stairs_base_block: weathered_cut_copper_stairs
               stairs_model: renaissance_azuree:block/bone_brick_stairs
               stairs_texture: renaissance_azuree:block/bone_bricks
   renaissance_azuree:bone_brick_slab:
@@ -156,11 +156,11 @@ recipes:
     type: shaped
     category: building
     pattern:
-      - 'BBB'
+      - "AAA"
     ingredients:
-      B: renaissance_azuree:bone_bricks
+      A: renaissance_azuree:bone_bricks
     result:
-      id: renaissance_azuree:chiseled_bone_brick_slab
+      id: renaissance_azuree:bone_brick_slab
       count: 6
   renaissance_azuree:chiseled_bone_bricks:
     type: shaped

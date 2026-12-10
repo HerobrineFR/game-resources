@@ -35,11 +35,9 @@ blocks:
                 cross: "herobrine:block/grape_vines_stage_1"
     behaviors:
       - type: crop_block
-        grow_speed: 0.20
+        grow_speed: 0.04
         light_requirement: 0
       - type: bush_block
-        max_height: 2
-        stackable: true
         bottom_block_tags:
           - minecraft:supports_vegetation
 
