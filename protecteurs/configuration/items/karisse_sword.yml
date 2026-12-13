@@ -1,0 +1,13 @@
+items:
+  protecteurs:karisse_sword:
+    material: diamond_sword
+    data:
+      item_name: <!i><lang:item.protecteurs.karisse_sword>
+      unbreakable: true
+    texture: protecteurs:item/karisse_sword
+
+lang:
+  en_us:
+    item.protecteurs.karisse_sword: Karisse Sword
+  fr_fr:
+    item.protecteurs.karisse_sword: Épée de Karisse
