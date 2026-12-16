@@ -38,6 +38,8 @@ blocks:
         grow_speed: 0.04
         light_requirement: 0
       - type: bush_block
+        stackable: true
+        max_height: 2
         bottom_block_tags:
           - minecraft:supports_vegetation
 
